@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Next.js build outputs
+client/.next/
+client/out/
+client/build/
+
+# Environment variables & secrets (keep .env.example files committed)
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Misc / logs / OS
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+.vercel/
+client/next-env.d.ts
