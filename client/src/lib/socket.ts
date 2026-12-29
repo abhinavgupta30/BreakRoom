@@ -7,6 +7,9 @@ import { io, type Socket } from "socket.io-client";
  *    backend host from window.location.hostname on port 4000 so BOTH
  *    http://localhost:3000 and http://<LAN-IP>:3000 work seamlessly across devices.
  */
+export const DEFAULT_PRODUCTION_SERVER_URL =
+  "https://breakroom-3puq.onrender.com";
+
 export function getServerUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SERVER_URL?.trim();
   if (configured) {
@@ -14,8 +17,19 @@ export function getServerUrl(): string {
   }
 
   if (typeof window !== "undefined") {
-    const protocol = window.location.protocol === "https:" ? "https:" : "http:";
-    return `${protocol}//${window.location.hostname}:4000`;
+    const hostname = window.location.hostname;
+    const isLocal =
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      /^192\.168\.\d+\.\d+$/.test(hostname) ||
+      /^10\.\d+\.\d+\.\d+$/.test(hostname);
+
+    if (isLocal) {
+      const protocol = window.location.protocol === "https:" ? "https:" : "http:";
+      return `${protocol}//${hostname}:4000`;
+    }
+
+    return DEFAULT_PRODUCTION_SERVER_URL;
   }
 
   return "http://localhost:4000";
